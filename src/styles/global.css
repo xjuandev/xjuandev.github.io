@@ -273,7 +273,7 @@ h3 {
   font-size: 0.95rem;
 }
 
-/* Results */
+/* Highlights */
 .results {
   list-style: none;
   margin: 0;
@@ -296,7 +296,7 @@ h3 {
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.3rem);
   line-height: 1.1;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .result-text {
   color: var(--ink-soft);
