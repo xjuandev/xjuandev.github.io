@@ -68,6 +68,21 @@ const personLd = {
       </div>
     </section>
 
+    <section id="results" class="row" aria-labelledby="results-title">
+      <h2 id="results-title">{t.results.title}</h2>
+      {/* role="list" keeps list semantics in Safari/VoiceOver, which drops them with list-style: none */}
+      <ul class="results" role="list">
+        {
+          t.results.items.map((r) => (
+            <li>
+              <span class="figure">{r.figure}</span>{' '}
+              <span class="result-text">{r.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
     <section id="approach" class="row" aria-labelledby="approach-title">
       <h2 id="approach-title">{t.approach.title}</h2>
       <ul class="principles">
