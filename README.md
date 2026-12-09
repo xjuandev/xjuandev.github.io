@@ -46,5 +46,5 @@ The list of official profiles lives in `src/i18n/ui.ts` (`profile`). It feeds th
 
 ## Privacy notes
 
-- No analytics, no third-party requests (fonts are self-hosted via Fontsource: Instrument Serif and Inter). The only external script is Cloudflare Turnstile, and only when the form is enabled.
+- No analytics, no third-party requests (fonts are self-hosted via Fontsource: Newsreader and Inter). The only external script is Cloudflare Turnstile, and only when the form is enabled.
 - `robots.txt` and the `noai` meta tag are courtesy signals; abusive crawlers ignore them.

@@ -139,7 +139,7 @@ export const ui: Record<Locale, Dict> = {
         privacy: 'I only use your details to reply to you. Nothing is stored beyond delivery.',
       },
     },
-    footer: 'Built with Astro. No trackers, no cookies.',
+    footer: 'Made with love in Colombia. No trackers, no cookies.',
   },
   es: {
     htmlTitle: 'Juan · Ingeniero Frontend Senior',
@@ -224,7 +224,7 @@ export const ui: Record<Locale, Dict> = {
         privacy: 'Uso tus datos solo para responderte. No se guarda nada más allá de la entrega.',
       },
     },
-    footer: 'Hecho con Astro. Sin rastreadores, sin cookies.',
+    footer: 'Hecho con amor en Colombia. Sin rastreadores, sin cookies.',
   },
 };
 
