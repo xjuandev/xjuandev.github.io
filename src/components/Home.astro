@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, profile, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+
+// The contact form only renders when an endpoint is configured at build time.
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT as string | undefined;
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const showForm = Boolean(endpoint && turnstileKey);
+
+// Official profiles: the single source of truth, also used for rel="me" and JSON-LD sameAs.
+const official = [
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'GitHub', href: profile.github },
+  ...(profile.x ? [{ label: 'X', href: profile.x }] : []),
+];
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: locale === 'en' ? 'Senior Frontend Engineer' : 'Ingeniero Frontend Senior',
+  url: Astro.site ? Astro.site.toString() : undefined,
+  sameAs: official.map((o) => o.href),
+};
+---
+
+<Base locale={locale}>
+  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="bg-wash bg-wash--a"></div>
+        <div class="bg-wash bg-wash--b"></div>
+      </div>
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 id="hero-title">{t.hero.before}<span class="mark">{t.hero.mark}</span>{t.hero.after}</h1>
+      <p class="sub">{t.hero.sub}</p>
+      <a class="btn" href="#work">{t.hero.cta}</a>
+    </section>
+
+    <section id="work" class="row" aria-labelledby="work-title">
+      <h2 id="work-title">{t.work.title}</h2>
+      <div>
+        {
+          t.work.projects.map((p) => (
+            <article class="project">
+              <h3>{p.title}</h3>
+              <p class="tags">{p.stack.join(' · ')}</p>
+              <p>{p.blurb}</p>
+              <div class="links">
+                <a href={p.repo} rel="noopener noreferrer">
+                  {t.work.repo} ↗
+                </a>
+                {p.demo && (
+                  <a href={p.demo} rel="noopener noreferrer">
+                    {t.work.demo} ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="approach" class="row" aria-labelledby="approach-title">
+      <h2 id="approach-title">{t.approach.title}</h2>
+      <ul class="principles">
+        {
+          t.approach.items.map((it) => (
+            <li>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="stack" class="row" aria-labelledby="stack-title">
+      <h2 id="stack-title">{t.stack.title}</h2>
+      <div class="groups">
+        {
+          t.stack.groups.map((g) => (
+            <div>
+              <h3>{g.name}</h3>
+              <ul>
+                {g.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="contact" class="row" aria-labelledby="contact-title">
+      <h2 id="contact-title">{t.contact.title}</h2>
+      <div>
+        <p class="contact-intro">{t.contact.intro}</p>
+        <ul class="contact-links">
+          {
+            official.map((o) => (
+              <li>
+                <a href={o.href} rel="me noopener noreferrer">
+                  {o.label} ↗
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="official">
+          <strong>{t.contact.officialTitle}</strong>
+          {t.contact.officialText}
+        </p>
+
+        {
+          showForm && (
+            <form
+              class="form"
+              method="post"
+              action={endpoint}
+              data-endpoint={endpoint}
+              data-ok={t.contact.form.ok}
+              data-error={t.contact.form.error}
+              data-limit={t.contact.form.limit}
+              data-sending={t.contact.form.sending}
+              data-send={t.contact.form.send}
+            >
+              <label>
+                {t.contact.form.name}
+                <input name="name" type="text" required maxlength="80" autocomplete="name" />
+              </label>
+              <label>
+                {t.contact.form.email}
+                <input name="email" type="email" required maxlength="120" autocomplete="email" />
+              </label>
+              <label>
+                {t.contact.form.message}
+                <textarea name="message" required minlength="10" maxlength="2000" />
+              </label>
+              {/* Honeypot: humans never see or fill this; bots usually do. */}
+              <div class="hp" aria-hidden="true">
+                <label>
+                  Website
+                  <input name="website" type="text" tabindex="-1" autocomplete="off" />
+                </label>
+              </div>
+              <input type="hidden" name="lang" value={locale} />
+              <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="auto" />
+              <button class="btn" type="submit">{t.contact.form.send}</button>
+              <p class="form-status" role="status" aria-live="polite" />
+              <p class="fine">{t.contact.form.privacy}</p>
+            </form>
+          )
+        }
+      </div>
+    </section>
+
+    <footer>{t.footer}</footer>
+  </div>
+
+  {
+    showForm && (
+      <>
+        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+        <script>
+          const form = document.querySelector<HTMLFormElement>('form.form');
+          if (form) {
+            const status = form.querySelector<HTMLElement>('.form-status')!;
+            const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+            form.addEventListener('submit', async (e) => {
+              e.preventDefault();
+              button.disabled = true;
+              button.textContent = form.dataset.sending ?? '…';
+              status.textContent = '';
+              try {
+                const res = await fetch(form.dataset.endpoint!, {
+                  method: 'POST',
+                  body: new FormData(form),
+                });
+                if (res.ok) {
+                  status.textContent = form.dataset.ok ?? '';
+                  form.reset();
+                } else if (res.status === 429) {
+                  status.textContent = form.dataset.limit ?? '';
+                } else {
+                  status.textContent = form.dataset.error ?? '';
+                }
+              } catch {
+                status.textContent = form.dataset.error ?? '';
+              } finally {
+                button.disabled = false;
+                button.textContent = form.dataset.send ?? 'Send';
+                (window as any).turnstile?.reset();
+              }
+            });
+          }
+        </script>
+      </>
+    )
+  }
+</Base>

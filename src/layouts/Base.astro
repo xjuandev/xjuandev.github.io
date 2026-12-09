@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import { ui, pathFor, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = ui[locale];
+const other: Locale = locale === 'en' ? 'es' : 'en';
+const site = Astro.site!.toString().replace(/\/$/, '');
+const canonical = site + pathFor(locale);
+const alt = {
+  en: site + pathFor('en'),
+  es: site + pathFor('es'),
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.htmlTitle}</title>
+    <meta name="description" content={t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={alt.en} />
+    <link rel="alternate" hreflang="es" href={alt.es} />
+    <link rel="alternate" hreflang="x-default" href={alt.en} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.htmlTitle} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'es_CO'} />
+    <meta name="robots" content="index, follow, noai, noimageai" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <!-- Watercolor filters: "bleed" for soft background washes, "edge" for the highlight stroke -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="bleed" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="70" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="edge" x="-10%" y="-30%" width="120%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.09" numOctaves="3" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <a class="skip" href="#main">{t.skip}</a>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="brand" href={pathFor(locale)}>{ui[locale].htmlTitle.split(' · ')[0]}</a>
+        <nav class="nav" aria-label="Main">
+          <a href="#work">{t.nav.work}</a>
+          <a href="#approach">{t.nav.approach}</a>
+          <a href="#stack">{t.nav.stack}</a>
+          <a href="#contact">{t.nav.contact}</a>
+          <a class="lang" href={pathFor(other)} hreflang={other} lang={other} aria-label={t.switchTo.aria}>
+            {t.switchTo.short}
+          </a>
+        </nav>
+      </header>
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
