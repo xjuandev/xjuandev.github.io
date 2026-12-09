@@ -80,8 +80,8 @@ export const ui: Record<Locale, Dict> = {
           slug: 'scrinium',
           title: 'Scrinium',
           blurb:
-            'Finds the business rules in your codebase, explains them in plain language, and links each one to its exact line. It runs locally with open-source models, so your code never leaves your machine.',
-          stack: ['Python', 'Local LLMs'],
+            'Finds the business rules in your codebase, explains them in plain language, and links each one to its exact line. Use open-source models on your own machine, so your code never leaves it, or bring your own API key.',
+          stack: ['Python', 'Open models', 'BYOK'],
           repo: 'https://github.com/xjuandev/scrinium',
         },
         {
@@ -100,15 +100,15 @@ export const ui: Record<Locale, Dict> = {
       items: [
         {
           title: 'Fast feedback first',
-          text: 'Quick tests and short builds let a team change its mind cheaply. I tune for speed of feedback before cleverness.',
+          text: 'Quick tests and short builds let a team change its mind cheaply. I tune for speed of feedback before cleverness: I once took a 600-test suite from 5 minutes to 15 seconds.',
         },
         {
           title: 'AI types, I judge',
-          text: 'I direct agents like a product owner and architect: I write the spec, define the checks, and review what ships.',
+          text: 'I direct agents like a product owner and architect: I write the spec, define the checks, and review what ships. That is how I built Scrinium, with Claude Code.',
         },
         {
           title: 'Private by default',
-          text: 'I prefer tools that keep data local and say plainly what they collect. Scrinium runs entirely on your own machine.',
+          text: 'I prefer tools that keep data local and say plainly what they collect. Scrinium can run entirely on your own machine with open-source models.',
         },
       ],
     },
@@ -165,8 +165,8 @@ export const ui: Record<Locale, Dict> = {
           slug: 'scrinium',
           title: 'Scrinium',
           blurb:
-            'Encuentra las reglas de negocio de tu código, las explica en lenguaje claro y enlaza cada una a su línea exacta. Corre en local con modelos open-source, así que tu código nunca sale de tu máquina.',
-          stack: ['Python', 'LLMs locales'],
+            'Encuentra las reglas de negocio de tu código, las explica en lenguaje claro y enlaza cada una a su línea exacta. Usa modelos de código abierto en tu propia máquina, sin que tu código salga de ella, o tu propia API key.',
+          stack: ['Python', 'Modelos abiertos', 'BYOK'],
           repo: 'https://github.com/xjuandev/scrinium',
         },
         {
@@ -185,15 +185,15 @@ export const ui: Record<Locale, Dict> = {
       items: [
         {
           title: 'Primero, feedback rápido',
-          text: 'Pruebas rápidas y builds cortos permiten a un equipo cambiar de opinión sin costo. Optimizo la velocidad del feedback antes que la ingeniosidad.',
+          text: 'Pruebas rápidas y builds cortos le permiten a un equipo cambiar de opinión sin que le cueste caro. Priorizo la velocidad del feedback sobre las soluciones ingeniosas: llevé una suite de 600 pruebas de 5 minutos a 15 segundos.',
         },
         {
-          title: 'La IA escribe, yo juzgo',
-          text: 'Dirijo agentes como product owner y arquitecto: escribo la especificación, defino las verificaciones y reviso lo que se entrega.',
+          title: 'La IA escribe, yo decido',
+          text: 'Dirijo agentes como product owner y arquitecto: escribo la especificación, defino las verificaciones y reviso lo que sale a producción. Así construí Scrinium, con Claude Code.',
         },
         {
           title: 'Privado por defecto',
-          text: 'Prefiero herramientas que mantienen los datos en local y dicen con claridad qué recopilan. Scrinium corre por completo en tu propia máquina.',
+          text: 'Prefiero herramientas que mantengan los datos en local y digan con claridad qué recopilan. Scrinium puede funcionar por completo en tu propia máquina con modelos de código abierto.',
         },
       ],
     },
