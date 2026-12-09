@@ -22,7 +22,7 @@ export type Dict = {
   htmlTitle: string;
   description: string;
   skip: string;
-  nav: { work: string; results: string; approach: string; stack: string; contact: string };
+  nav: { work: string; highlights: string; approach: string; stack: string; contact: string };
   switchTo: { short: string; aria: string };
   hero: {
     eyebrow: string;
@@ -33,7 +33,7 @@ export type Dict = {
     cta: string;
   };
   work: { title: string; repo: string; demo: string; projects: Project[] };
-  results: { title: string; items: { figure: string; text: string }[] };
+  highlights: { title: string; items: { figure: string; text: string }[] };
   approach: { title: string; items: { title: string; text: string }[] };
   stack: { title: string; groups: { name: string; items: string[] }[] };
   contact: {
@@ -62,13 +62,13 @@ export const ui: Record<Locale, Dict> = {
     description:
       'Senior frontend engineer with 15+ years of experience. React, TypeScript, Astro, and AI-assisted engineering workflows.',
     skip: 'Skip to content',
-    nav: { work: 'Work', results: 'Results', approach: 'Approach', stack: 'Stack', contact: 'Contact' },
+    nav: { work: 'Work', highlights: 'Highlights', approach: 'Approach', stack: 'Stack', contact: 'Contact' },
     switchTo: { short: 'ES', aria: 'Ver este sitio en español' },
     hero: {
       eyebrow: 'Senior frontend engineer · Colombia · Open to remote work',
-      before: 'I build fast, well-tested interfaces and the ',
+      before: 'I build web interfaces, and the ',
       mark: 'AI workflows',
-      after: ' around them.',
+      after: ' that help me build them.',
       sub: 'Fifteen years in web development, the last ten focused on frontend, with React and TypeScript at the core. Now growing into full-stack and AI engineering.',
       cta: 'See selected work',
     },
@@ -96,29 +96,29 @@ export const ui: Record<Locale, Dict> = {
         },
       ],
     },
-    results: {
-      title: 'Results',
+    highlights: {
+      title: 'Highlights',
       items: [
         { figure: '5 min → 15 s', text: '600+ unit tests, same coverage' },
         { figure: '5 min → 2 min', text: 'CI test environment' },
-        { figure: '−50%', text: 'user rework and errors, after an AI-powered workflow' },
-        { figure: '−30%', text: 'frontend bug reports, after a Context to Redux Toolkit migration' },
+        { figure: 'AI code review', text: 'Claude-powered agents that automate code reviews (security, business logic, React best practices) and unit test creation' },
+        { figure: 'Context → Redux Toolkit', text: 'state management migration that simplified maintenance and onboarding for new engineers' },
       ],
     },
     approach: {
       title: 'How I work',
       items: [
         {
-          title: 'Fast feedback first',
-          text: 'Quick tests and short builds let a team change its mind cheaply. I tune for speed of feedback before cleverness: I once took a 600-test suite from 5 minutes to 15 seconds.',
+          title: 'Understand first, then build',
+          text: 'Before writing code I ask until the problem is clear and write it down. That spec is what guides both the team and the AI agents I build with.',
         },
         {
-          title: 'AI types, I judge',
-          text: 'I direct agents like a product owner and architect: I write the spec, define the checks, and review what ships. That is how I built Scrinium, with Claude Code.',
+          title: 'Direct feedback, for people and for agents',
+          text: 'In code reviews I say clearly what I see and explain why. I do it with junior developers, and I turned it into a workflow where AI agents review security, business logic and React practices.',
         },
         {
-          title: 'Private by default',
-          text: 'I prefer tools that keep data local and say plainly what they collect. Scrinium can run entirely on your own machine with open-source models.',
+          title: 'Agree on what "done" means',
+          text: 'Up front I agree with the team on what "done" means: tests, types and review. The same rules apply to code AI writes: if it doesn\'t pass, it doesn\'t ship.',
         },
       ],
     },
@@ -157,13 +157,13 @@ export const ui: Record<Locale, Dict> = {
     description:
       'Ingeniero frontend senior con más de 15 años de experiencia. React, TypeScript, Astro y flujos de ingeniería asistidos por IA.',
     skip: 'Saltar al contenido',
-    nav: { work: 'Trabajo', results: 'Resultados', approach: 'Enfoque', stack: 'Stack', contact: 'Contacto' },
+    nav: { work: 'Trabajo', highlights: 'Destacados', approach: 'Enfoque', stack: 'Stack', contact: 'Contacto' },
     switchTo: { short: 'EN', aria: 'View this site in English' },
     hero: {
       eyebrow: 'Ingeniero frontend senior · Colombia · Disponible para trabajo remoto',
-      before: 'Construyo interfaces rápidas y bien probadas, y los ',
+      before: 'Construyo interfaces web y los ',
       mark: 'flujos de IA',
-      after: ' que las rodean.',
+      after: ' que me ayudan a construirlas.',
       sub: 'Quince años en desarrollo web, los últimos diez enfocado en frontend, con React y TypeScript como base. Ahora creciendo hacia full-stack e ingeniería con IA.',
       cta: 'Ver trabajo seleccionado',
     },
@@ -191,29 +191,29 @@ export const ui: Record<Locale, Dict> = {
         },
       ],
     },
-    results: {
-      title: 'Resultados',
+    highlights: {
+      title: 'Destacados',
       items: [
         { figure: '5 min → 15 s', text: 'más de 600 pruebas unitarias, la misma cobertura' },
         { figure: '5 min → 2 min', text: 'entorno de pruebas en CI' },
-        { figure: '−50 %', text: 'retrabajo y errores de usuarios, tras un flujo con IA' },
-        { figure: '−30 %', text: 'reportes de bugs en frontend, tras migrar de Context a Redux Toolkit' },
+        { figure: 'Code review con IA', text: 'agentes con Claude que automatizan los code reviews (seguridad, lógica de negocio, buenas prácticas de React) y la creación de pruebas unitarias' },
+        { figure: 'Context → Redux Toolkit', text: 'migración del manejo de estado que simplificó el mantenimiento y el onboarding de nuevos desarrolladores' },
       ],
     },
     approach: {
       title: 'Cómo trabajo',
       items: [
         {
-          title: 'Primero, feedback rápido',
-          text: 'Pruebas rápidas y builds cortos le permiten a un equipo cambiar de opinión sin que le cueste caro. Priorizo la velocidad del feedback sobre las soluciones ingeniosas: llevé una suite de 600 pruebas de 5 minutos a 15 segundos.',
+          title: 'Primero entender, después construir',
+          text: 'Antes de escribir código pregunto hasta tener claro el problema y lo dejo por escrito. Esa especificación es la que guía tanto al equipo como a los agentes de IA con los que construyo.',
         },
         {
-          title: 'La IA escribe, yo decido',
-          text: 'Dirijo agentes como product owner y arquitecto: escribo la especificación, defino las verificaciones y reviso lo que sale a producción. Así construí Scrinium, con Claude Code.',
+          title: 'Feedback directo, para personas y para agentes',
+          text: 'En los code reviews digo con claridad lo que veo y explico por qué. Lo hago con desarrolladores junior y lo llevé a un flujo con agentes de IA que revisan seguridad, lógica de negocio y buenas prácticas de React.',
         },
         {
-          title: 'Privado por defecto',
-          text: 'Prefiero herramientas que mantengan los datos en local y digan con claridad qué recopilan. Scrinium puede funcionar por completo en tu propia máquina con modelos de código abierto.',
+          title: 'Acordar cuándo algo está terminado',
+          text: 'Desde el inicio acuerdo con el equipo cuándo algo está terminado: pruebas, tipado y revisión. Esas mismas reglas aplican al código que escribe la IA: si no las cumple, no sale a producción.',
         },
       ],
     },
