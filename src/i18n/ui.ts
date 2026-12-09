@@ -22,7 +22,7 @@ export type Dict = {
   htmlTitle: string;
   description: string;
   skip: string;
-  nav: { work: string; approach: string; stack: string; contact: string };
+  nav: { work: string; results: string; approach: string; stack: string; contact: string };
   switchTo: { short: string; aria: string };
   hero: {
     eyebrow: string;
@@ -33,6 +33,7 @@ export type Dict = {
     cta: string;
   };
   work: { title: string; repo: string; demo: string; projects: Project[] };
+  results: { title: string; items: { figure: string; text: string }[] };
   approach: { title: string; items: { title: string; text: string }[] };
   stack: { title: string; groups: { name: string; items: string[] }[] };
   contact: {
@@ -61,14 +62,14 @@ export const ui: Record<Locale, Dict> = {
     description:
       'Senior frontend engineer with 15+ years of experience. React, TypeScript, Astro, and AI-assisted engineering workflows.',
     skip: 'Skip to content',
-    nav: { work: 'Work', approach: 'Approach', stack: 'Stack', contact: 'Contact' },
+    nav: { work: 'Work', results: 'Results', approach: 'Approach', stack: 'Stack', contact: 'Contact' },
     switchTo: { short: 'ES', aria: 'Ver este sitio en español' },
     hero: {
       eyebrow: 'Senior frontend engineer · Colombia · Open to remote work',
       before: 'I build fast, well-tested interfaces and the ',
       mark: 'AI workflows',
       after: ' around them.',
-      sub: 'Fifteen years in web development, the last ten in React and TypeScript. Now growing into full-stack and AI engineering.',
+      sub: 'Fifteen years in web development, the last ten focused on frontend, with React and TypeScript at the core. Now growing into full-stack and AI engineering.',
       cta: 'See selected work',
     },
     work: {
@@ -95,6 +96,15 @@ export const ui: Record<Locale, Dict> = {
         },
       ],
     },
+    results: {
+      title: 'Results',
+      items: [
+        { figure: '5 min → 15 s', text: '600+ unit tests, same coverage' },
+        { figure: '5 min → 2 min', text: 'CI test environment' },
+        { figure: '−50%', text: 'user rework and errors, after an AI-powered workflow' },
+        { figure: '−30%', text: 'frontend bug reports, after a Context to Redux Toolkit migration' },
+      ],
+    },
     approach: {
       title: 'How I work',
       items: [
@@ -115,10 +125,11 @@ export const ui: Record<Locale, Dict> = {
     stack: {
       title: 'Tools',
       groups: [
-        { name: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Astro', 'Redux Toolkit', 'React Query'] },
-        { name: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL', 'Drizzle ORM'] },
+        { name: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Astro', 'Redux Toolkit', 'React Query', 'Tailwind CSS', 'Material UI'] },
+        { name: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL', 'Drizzle ORM', 'Python'] },
         { name: 'Quality', items: ['Vitest', 'Jest', 'React Testing Library'] },
         { name: 'AI-assisted', items: ['Claude', 'Claude Code', 'Gemini', 'ChatGPT'] },
+        { name: 'Build & tooling', items: ['Webpack 5', 'Oxlint', 'Git'] },
       ],
     },
     contact: {
@@ -146,14 +157,14 @@ export const ui: Record<Locale, Dict> = {
     description:
       'Ingeniero frontend senior con más de 15 años de experiencia. React, TypeScript, Astro y flujos de ingeniería asistidos por IA.',
     skip: 'Saltar al contenido',
-    nav: { work: 'Trabajo', approach: 'Enfoque', stack: 'Stack', contact: 'Contacto' },
+    nav: { work: 'Trabajo', results: 'Resultados', approach: 'Enfoque', stack: 'Stack', contact: 'Contacto' },
     switchTo: { short: 'EN', aria: 'View this site in English' },
     hero: {
       eyebrow: 'Ingeniero frontend senior · Colombia · Disponible para trabajo remoto',
       before: 'Construyo interfaces rápidas y bien probadas, y los ',
       mark: 'flujos de IA',
       after: ' que las rodean.',
-      sub: 'Quince años en desarrollo web, los últimos diez en React y TypeScript. Ahora creciendo hacia full-stack e ingeniería con IA.',
+      sub: 'Quince años en desarrollo web, los últimos diez enfocado en frontend, con React y TypeScript como base. Ahora creciendo hacia full-stack e ingeniería con IA.',
       cta: 'Ver trabajo seleccionado',
     },
     work: {
@@ -180,6 +191,15 @@ export const ui: Record<Locale, Dict> = {
         },
       ],
     },
+    results: {
+      title: 'Resultados',
+      items: [
+        { figure: '5 min → 15 s', text: 'más de 600 pruebas unitarias, la misma cobertura' },
+        { figure: '5 min → 2 min', text: 'entorno de pruebas en CI' },
+        { figure: '−50 %', text: 'retrabajo y errores de usuarios, tras un flujo con IA' },
+        { figure: '−30 %', text: 'reportes de bugs en frontend, tras migrar de Context a Redux Toolkit' },
+      ],
+    },
     approach: {
       title: 'Cómo trabajo',
       items: [
@@ -200,10 +220,11 @@ export const ui: Record<Locale, Dict> = {
     stack: {
       title: 'Herramientas',
       groups: [
-        { name: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Astro', 'Redux Toolkit', 'React Query'] },
-        { name: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL', 'Drizzle ORM'] },
+        { name: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Astro', 'Redux Toolkit', 'React Query', 'Tailwind CSS', 'Material UI'] },
+        { name: 'Backend', items: ['Node.js', 'Express', 'PostgreSQL', 'Drizzle ORM', 'Python'] },
         { name: 'Calidad', items: ['Vitest', 'Jest', 'React Testing Library'] },
         { name: 'Con IA', items: ['Claude', 'Claude Code', 'Gemini', 'ChatGPT'] },
+        { name: 'Build y herramientas', items: ['Webpack 5', 'Oxlint', 'Git'] },
       ],
     },
     contact: {
